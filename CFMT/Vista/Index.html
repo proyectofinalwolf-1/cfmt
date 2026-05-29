@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CFMoto- Sistema de Ventas de Motos Online</title>
+    <link rel="stylesheet" href="../Assets/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Pantalla de Login -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-card">
+                <div class="logo-large">CFMOTO</div>
+                <h2>Acceso al Sistema</h2>
+                <input type="text" id="loginUser" placeholder="Usuario root - admin - cliente" autocomplete="off">
+                <input type="password" id="loginPass" placeholder="Contraseña 1234 - abcd - zxcv">
+                <button id="btnLogin" class="btn btn-primary">Ingresar</button>
+                <div id="loginError" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- Panel Principal (Dinámico) -->
+        <div id="mainApp" class="screen">
+            <div class="header">
+                <div class="nav-bar container">
+                    <div class="logo">CFMOTO</div>
+                    <div class="user-info">
+                        <span id="userRoleBadge" class="role-badge"></span>
+                        <span id="userNameDisplay"></span>
+                        <button id="logoutBtn" class="btn btn-outline">Cerrar Sesión</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <!-- Panel de navegación según rol -->
+                <div id="adminPanel" class="admin-section" style="display: none;">
+                    <div class="card">
+                        <h3>Administración de Usuarios (Root/Admin)</h3>
+                        <div class="form-row">
+                            <input type="text" id="newUserName" placeholder="Nombre usuario">
+                            <input type="password" id="newUserPass" placeholder="Contraseña">
+                            <select id="newUserRole">
+                                <option value="cliente">Cliente</option>
+                                <option value="admin">Admin</option>
+                                <option value="root">Root</option>
+                            </select>
+                            <button id="createUserBtn" class="btn btn-primary">Crear Usuario</button>
+                        </div>
+                        <div id="usersList" class="users-list"></div>
+                    </div>
+
+                    <!------>
+                    <div class="card">
+                        <h3>Gestión de Productos (Admin/Root)</h3>
+                        <div class="form-row">
+                            <input type="text" id="prodName" placeholder="Nombre de la moto">
+                            <input type="number" id="prodPrice" placeholder="Precio USD">
+                            <input type="text" id="prodFeatures" placeholder="Características (ej: 500cc, ABS)">
+                            <button id="addProductBtn" class="btn btn-primary">Agregar Moto</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catálogo de motos (para Cliente y visible para todos) -->
+                <div class="catalogo-header">
+                    <h2>Catálogo de Motos</h2>
+                    <button id="viewCartBtn" class="btn btn-outline">Ver Carrito (<span id="cartCount">0</span>)</button>
+                </div>
+                <div id="catalogoGrid" class="catalogo-grid">
+                    <!-- Tarjetas dinámicas -->
+                     <img src="../Assets/Media/MN1.png " alt="Serie Deportiva">
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Carrito -->
+        <div id="cartModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>Tu Carrito de Compras</h3>
+                <div id="cartItemsList"></div>
+                <div class="cart-total">Total: $<span id="cartTotal">0</span></div>
+                <button id="checkoutBtn" class="btn btn-primary"> Confirmar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Assets/script.js"></script>
+</body>
+</html>
